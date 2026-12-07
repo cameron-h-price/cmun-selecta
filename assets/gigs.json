@@ -1,0 +1,15 @@
+{
+  "_help": "Upcoming gigs on cmunselecta.com. One entry per gig; date is YYYY-MM-DD. A gig drops off the page the day after its date, and the Gigs section hides itself when nothing is upcoming. Optional: url (event page), with (who's hosting), note.",
+  "gigs": [
+    {
+      "date": "2026-12-12",
+      "time": "21:00 - 03:00",
+      "name": "GiddyGeese Christmas Party",
+      "venue": "Tante Toos, Stratumseind",
+      "city": "Eindhoven",
+      "with": "GiddyGeese",
+      "note": "Free entry · free first drink before 22:30",
+      "url": "https://giddygeese.nl/events.html"
+    }
+  ]
+}
