@@ -1,0 +1,35 @@
+{
+  "_help": "Mixes outside the weekly CmunSelections show, listed under the latest episode on cmunselecta.com. Newest first in each group. A mix only shows once it has an https url (YouTube, Mixcloud or SoundCloud); a group with no linked mixes and no playlist hides itself. 'playlist' is that group's YouTube playlist (https://www.youtube.com/playlist?list=...). TODO before merging: fill in the url for the November best-of and DeepTechWrap01, and the YouTube playlist links.",
+  "groups": [
+    {
+      "title": "Monthly best-ofs",
+      "blurb": "The month's biggest tunes from CmunSelections, in one mix.",
+      "playlist": "",
+      "mixes": [
+        { "title": "Best of November 2026", "url": "" }
+      ]
+    },
+    {
+      "title": "Genre wraps",
+      "blurb": "One style at a time, wrapped up.",
+      "playlist": "",
+      "mixes": [
+        { "title": "Deep Tech Wrap 01", "url": "" }
+      ]
+    },
+    {
+      "title": "One-off mixes",
+      "blurb": "Themed sets, recorded once.",
+      "playlist": "",
+      "mixes": [
+        { "title": "DNB – Liquid · Dark · Soulful · Deep", "url": "https://www.mixcloud.com/CmunSelecta/dnb-liquid-dark-soulful-deep/" },
+        { "title": "Uplifting Drum and Bass", "url": "https://www.mixcloud.com/CmunSelecta/uplifting-drum-and-bass/" },
+        { "title": "High Energy Dancefloor", "url": "https://www.mixcloud.com/CmunSelecta/high-energy-dancefloor-mix/" },
+        { "title": "Stutter House", "url": "https://www.mixcloud.com/CmunSelecta/stutter-house/" },
+        { "title": "Lotte Slappers", "url": "https://www.mixcloud.com/CmunSelecta/lotte-slappers/" },
+        { "title": "420 Mix", "url": "https://www.mixcloud.com/CmunSelecta/420-mix/" },
+        { "title": "Jungle Origins", "url": "https://www.mixcloud.com/CmunSelecta/jungle-origins/" }
+      ]
+    }
+  ]
+}
