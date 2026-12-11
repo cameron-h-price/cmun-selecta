@@ -404,6 +404,41 @@
 
     .mix-link .mix-icon { margin-right: 0.5rem; opacity: 0.6; }
 
+    /* ── MORE MIXES ── */
+    #more-mixes { padding-top: 2rem; text-align: center; }
+
+    #more-mixes h2 { margin-bottom: 1.5rem; }
+
+    .more-groups {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      text-align: left;
+    }
+
+    .more-group {
+      background: var(--navy2);
+      border: 1px solid rgba(0,229,255,0.1);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .more-group h3 { font-size: 1.1rem; margin-bottom: 0.25rem; }
+
+    .more-group .more-blurb { color: var(--muted); font-size: 0.9rem; margin-bottom: 1rem; }
+
+    .more-group ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; flex: 1; }
+
+    .more-group .mix-link { background: rgba(255,255,255,0.02); }
+
+    .more-group .more-playlist { margin-top: 1rem; font-size: 0.8rem; padding: 0.6rem 1.25rem; align-self: flex-start; }
+
+    .more-all { margin-top: 1.5rem; }
+
+    .more-all .btn { font-size: 0.8rem; padding: 0.6rem 1.25rem; }
+
     /* ── SELECTIONS ── */
     #selections { background: none; }
 
@@ -734,6 +769,19 @@
         All episodes on YouTube
       </a>
     </div>
+  </section>
+
+  <!-- MORE MIXES: best-ofs, genre wraps and one-offs, filled from assets/mixes.json.
+       Without JavaScript only the YouTube playlists link shows. -->
+  <section id="more-mixes">
+    <p class="section-label">Beyond the weekly</p>
+    <h2>More mixes</h2>
+    <div class="more-groups"></div>
+    <p class="more-all">
+      <a href="https://www.youtube.com/@cmunselecta/playlists" class="btn btn-ghost" target="_blank" rel="noopener">
+        <i class="fa-brands fa-youtube" style="margin-right:0.5rem;"></i>All playlists on YouTube
+      </a>
+    </p>
   </section>
 
   <div class="divider"></div>
@@ -1321,6 +1369,58 @@
           document.querySelector('.nav-gigs').hidden = false;
         })
         .catch(function () { /* no gigs file: section stays hidden */ });
+    })();
+
+    // More mixes: best-ofs, genre wraps and one-offs from assets/mixes.json
+    (function () {
+      var box = document.querySelector('#more-mixes .more-groups');
+      if (!box) return;
+      function el(tag, cls, text) {
+        var e = document.createElement(tag);
+        if (cls) e.className = cls;
+        if (text) e.textContent = text;
+        return e;
+      }
+      function ok(url) { return typeof url === 'string' && /^https:\/\//.test(url); }
+      function icon(url) {
+        if (/youtu/.test(url)) return 'fa-brands fa-youtube';
+        if (/mixcloud\.com/.test(url)) return 'fa-brands fa-mixcloud';
+        if (/soundcloud\.com/.test(url)) return 'fa-brands fa-soundcloud';
+        return 'fa-solid fa-play';
+      }
+      fetch('assets/mixes.json', { cache: 'no-cache' })
+        .then(function (r) { return r.ok ? r.json() : { groups: [] }; })
+        .then(function (data) {
+          (data.groups || []).forEach(function (g) {
+            var mixes = (g.mixes || []).filter(function (m) { return m.title && ok(m.url); });
+            if (!mixes.length && !ok(g.playlist)) return;
+            var card = el('div', 'more-group');
+            card.appendChild(el('h3', '', g.title || ''));
+            if (g.blurb) card.appendChild(el('p', 'more-blurb', g.blurb));
+            var ul = el('ul');
+            mixes.forEach(function (m) {
+              var li = el('li');
+              var a = el('a', 'mix-link');
+              a.href = m.url; a.target = '_blank'; a.rel = 'noopener';
+              var i = el('i', 'mix-icon ' + icon(m.url));
+              a.appendChild(i);
+              a.appendChild(document.createTextNode(m.title));
+              li.appendChild(a);
+              ul.appendChild(li);
+            });
+            card.appendChild(ul);
+            if (ok(g.playlist)) {
+              var p = el('a', 'btn btn-ghost more-playlist');
+              p.href = g.playlist; p.target = '_blank'; p.rel = 'noopener';
+              p.appendChild(el('i', 'fa-brands fa-youtube'));
+              p.lastChild.style.marginRight = '0.5rem';
+              p.appendChild(document.createTextNode('YouTube playlist'));
+              card.appendChild(p);
+            }
+            box.appendChild(card);
+          });
+        })
+        .catch(function () { /* no mixes file: only the playlists link shows */ });
     })();
   </script>
 
