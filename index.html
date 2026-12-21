@@ -1413,6 +1413,69 @@
       });
     })();
 
+    // Gallery: render assets/gallery.json, click a photo to open it full-size
+    (function () {
+      function safe(p) { return typeof p === 'string' && /^assets\/[\w\-\/. ]+\.(webp|jpe?g|png|avif|gif)$/i.test(p) && p.indexOf('..') < 0; }
+      fetch('assets/gallery.json', { cache: 'no-cache' })
+        .then(function (r) { return r.ok ? r.json() : { photos: [] }; })
+        .then(function (data) {
+          var photos = (data.photos || []).filter(function (p) { return p && safe(p.src) && (!p.thumb || safe(p.thumb)); });
+          if (!photos.length) return;
+          var grid = document.querySelector('#gallery .gallery-grid');
+          var box = document.querySelector('#gallery .gallery-lightbox');
+          var big = box.querySelector('img');
+          var cap = box.querySelector('figcaption');
+          var current = 0;
+
+          function show(i) {
+            current = (i + photos.length) % photos.length;
+            var p = photos[current];
+            big.src = p.src;
+            big.alt = p.alt || '';
+            cap.textContent = p.caption || '';
+            cap.hidden = !p.caption;
+          }
+
+          photos.forEach(function (p, i) {
+            var li = document.createElement('li');
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.setAttribute('aria-label', 'Open photo: ' + (p.alt || 'photo ' + (i + 1)));
+            var img = document.createElement('img');
+            img.src = p.thumb || p.src;
+            img.alt = p.alt || '';
+            img.loading = 'lazy';
+            img.decoding = 'async';
+            b.appendChild(img);
+            b.addEventListener('click', function () {
+              show(i);
+              if (box.showModal) box.showModal(); else window.open(p.src, '_blank', 'noopener');
+            });
+            li.appendChild(b);
+            grid.appendChild(li);
+          });
+
+          var many = photos.length > 1;
+          box.querySelector('.lb-prev').hidden = !many;
+          box.querySelector('.lb-next').hidden = !many;
+          box.querySelector('.lb-prev').addEventListener('click', function () { show(current - 1); });
+          box.querySelector('.lb-next').addEventListener('click', function () { show(current + 1); });
+          box.querySelector('.lb-close').addEventListener('click', function () { box.close(); });
+          // click outside the photo closes it; arrow keys step through (Esc closes natively)
+          box.addEventListener('click', function (e) { if (e.target === box || e.target.tagName === 'FIGURE') box.close(); });
+          box.addEventListener('keydown', function (e) {
+            if (!many) return;
+            if (e.key === 'ArrowLeft') show(current - 1);
+            if (e.key === 'ArrowRight') show(current + 1);
+          });
+
+          document.getElementById('gallery').hidden = false;
+          document.querySelector('.gallery-divider').hidden = false;
+          document.querySelector('.nav-gallery').hidden = false;
+        })
+        .catch(function () { /* no gallery file: section stays hidden */ });
+    })();
+
     // Upcoming gigs: render assets/gigs.json, drop gigs once their day is over
     (function () {
       var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];

@@ -1,0 +1,10 @@
+{
+  "_help": "Photos in the Gallery section on cmunselecta.com, shown in this order. Put the image files in assets/gallery/ (a web-sized .webp or .jpg, roughly 1600px on the long side). src is the image shown; thumb (optional) is a smaller version for the grid; alt describes the photo for screen readers; caption (optional) shows under it when opened. Only paths inside assets/ are used. The Gallery section and its nav link hide themselves when this list is empty.",
+  "photos": [
+    {
+      "src": "assets/photo-web.webp",
+      "alt": "CmunSelecta behind the decks",
+      "caption": "CmunSelecta behind the decks"
+    }
+  ]
+}
