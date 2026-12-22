@@ -1,0 +1,14 @@
+{
+  "_help": "Mixes outside the weekly CmunSelections show, listed under the latest episode on cmunselecta.com. Newest first in each group. A mix only shows once it has an https url (YouTube, Mixcloud or SoundCloud); a group with no linked mixes and no playlist hides itself. 'playlist' is that group's YouTube playlist (https://www.youtube.com/playlist?list=...).",
+  "groups": [
+    {
+      "title": "Genre wraps & monthly hits",
+      "blurb": "One style at a time, or the month's biggest tunes, in one mix.",
+      "playlist": "https://www.youtube.com/playlist?list=PLY3XDq4Bovkw",
+      "mixes": [
+        { "title": "Deep Tech DNB December", "url": "https://youtu.be/BKHQSUP1jgc" },
+        { "title": "Best DNB November", "url": "https://youtu.be/lFoMJ0qISBE" }
+      ]
+    }
+  ]
+}
