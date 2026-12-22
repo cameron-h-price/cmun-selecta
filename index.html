@@ -769,9 +769,12 @@
         All episodes on YouTube
       </a>
     </div>
+    <p class="latest-playlist" style="margin-top:1rem; font-size:0.85rem;">
+      <a href="https://www.youtube.com/playlist?list=PLapKFqF854tk" target="_blank" rel="noopener">Every weekly mix on YouTube →</a>
+    </p>
   </section>
 
-  <!-- MORE MIXES: best-ofs, genre wraps and one-offs, filled from assets/mixes.json.
+  <!-- MORE MIXES: genre wraps and monthly best-ofs, filled from assets/mixes.json.
        Without JavaScript only the YouTube playlists link shows. -->
   <section id="more-mixes">
     <p class="section-label">Beyond the weekly</p>
@@ -1371,7 +1374,7 @@
         .catch(function () { /* no gigs file: section stays hidden */ });
     })();
 
-    // More mixes: best-ofs, genre wraps and one-offs from assets/mixes.json
+    // More mixes: genre wraps and monthly best-ofs from assets/mixes.json
     (function () {
       var box = document.querySelector('#more-mixes .more-groups');
       if (!box) return;
