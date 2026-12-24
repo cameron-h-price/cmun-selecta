@@ -1,0 +1,50 @@
+{
+  "_help": "Photos in the Gallery section on cmunselecta.com, shown in this order. Put the image files in assets/gallery/ (a web-sized .webp or .jpg, roughly 1600px on the long side). src is the image shown; thumb (optional) is a smaller version for the grid; alt describes the photo for screen readers; caption (optional) shows under it when opened. Only paths inside assets/ are used. The Gallery section and its nav link hide themselves when this list is empty.",
+  "photos": [
+    {
+      "src": "assets/gallery/01-photoshoot-091.webp",
+      "thumb": "assets/gallery/01-photoshoot-091-thumb.webp",
+      "alt": "CmunSelecta smiling, green light in the hair, on a dark backdrop"
+    },
+    {
+      "src": "assets/gallery/02-photoshoot-093.webp",
+      "thumb": "assets/gallery/02-photoshoot-093-thumb.webp",
+      "alt": "CmunSelecta mid-jump with hair flying, on a white backdrop"
+    },
+    {
+      "src": "assets/gallery/03-photoshoot-064.webp",
+      "thumb": "assets/gallery/03-photoshoot-064-thumb.webp",
+      "alt": "CmunSelecta in a headstand on a dark backdrop"
+    },
+    {
+      "src": "assets/gallery/04-photoshoot-104.webp",
+      "thumb": "assets/gallery/04-photoshoot-104-thumb.webp",
+      "alt": "CmunSelecta in a red shirt, portrait on a white backdrop"
+    },
+    {
+      "src": "assets/gallery/05-photoshoot-086.webp",
+      "thumb": "assets/gallery/05-photoshoot-086-thumb.webp",
+      "alt": "CmunSelecta sitting cross-legged on a stool, dark backdrop"
+    },
+    {
+      "src": "assets/gallery/06-photoshoot-098.webp",
+      "thumb": "assets/gallery/06-photoshoot-098-thumb.webp",
+      "alt": "CmunSelecta crouching on a white floor"
+    },
+    {
+      "src": "assets/gallery/07-photoshoot-068.webp",
+      "thumb": "assets/gallery/07-photoshoot-068-thumb.webp",
+      "alt": "CmunSelecta lying on the floor with hair spread out"
+    },
+    {
+      "src": "assets/gallery/08-photoshoot-090.webp",
+      "thumb": "assets/gallery/08-photoshoot-090-thumb.webp",
+      "alt": "CmunSelecta, hands in hair, dark backdrop"
+    },
+    {
+      "src": "assets/gallery/09-photoshoot-094.webp",
+      "thumb": "assets/gallery/09-photoshoot-094-thumb.webp",
+      "alt": "CmunSelecta with hair swinging, on a white backdrop"
+    }
+  ]
+}

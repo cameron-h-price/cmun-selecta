@@ -580,6 +580,92 @@
 
     .gig .btn { font-size: 0.8rem; padding: 0.6rem 1.25rem; white-space: nowrap; }
 
+    /* ── GALLERY ── */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 0.75rem;
+      list-style: none;
+    }
+
+    .gallery-grid button {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1;
+      padding: 0;
+      border: 1px solid rgba(0,229,255,0.1);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--navy2);
+      cursor: zoom-in;
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
+      display: block;
+      transition: transform 0.3s, opacity 0.3s;
+    }
+
+    .gallery-grid button:hover img,
+    .gallery-grid button:focus-visible img { transform: scale(1.04); opacity: 0.9; }
+    .gallery-grid button:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+
+    .gallery-lightbox {
+      border: none;
+      padding: 0;
+      background: transparent;
+      max-width: 100vw;
+      max-height: 100vh;
+      width: 100vw;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .gallery-lightbox::backdrop { background: rgba(5, 11, 20, 0.92); }
+
+    .gallery-lightbox figure {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3.5rem 4rem 2rem;
+    }
+
+    .gallery-lightbox img {
+      max-width: 100%;
+      max-height: calc(100vh - 8rem);
+      object-fit: contain;
+      border-radius: var(--radius);
+    }
+
+    .gallery-lightbox figcaption {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 0.75rem;
+      text-align: center;
+    }
+
+    .gallery-lightbox .lb-btn {
+      position: absolute;
+      background: rgba(10, 22, 40, 0.7);
+      border: 1px solid rgba(0,229,255,0.25);
+      color: var(--white);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .gallery-lightbox .lb-btn:hover { border-color: var(--teal); color: var(--teal); }
+    .gallery-lightbox .lb-close { top: 1rem; right: 1rem; }
+    .gallery-lightbox .lb-prev { left: 1rem; top: 50%; transform: translateY(-50%); }
+    .gallery-lightbox .lb-next { right: 1rem; top: 50%; transform: translateY(-50%); }
+
     /* ── BOOKING ── */
     #booking {
       text-align: center;
@@ -701,6 +787,10 @@
         grid-template-columns: 1fr;
       }
 
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 0.5rem; }
+      .gallery-lightbox figure { padding: 3.5rem 0.75rem 1.5rem; }
+      .gallery-lightbox .lb-prev, .gallery-lightbox .lb-next { top: auto; bottom: 1rem; transform: none; }
+
       .gig { grid-template-columns: 4rem 1fr; }
       .gig .btn { grid-column: 1 / -1; justify-self: start; }
     }
@@ -716,6 +806,7 @@
       <li><a href="#about">About</a></li>
       <li><a href="#selections">Selections</a></li>
       <li><a href="#mixes">Mixes</a></li>
+      <li class="nav-gallery" hidden><a href="#gallery">Gallery</a></li>
       <li class="nav-gigs" hidden><a href="#gigs">Gigs</a></li>
       <li><a href="#booking">Booking</a></li>
     </ul>
@@ -1155,6 +1246,24 @@
 
   <div class="divider"></div>
 
+  <!-- GALLERY (filled from assets/gallery.json; hidden while it has no photos) -->
+  <section id="gallery" hidden>
+    <p class="section-label">Gallery</p>
+    <h2>Behind the decks</h2>
+    <ul class="gallery-grid"></ul>
+    <dialog class="gallery-lightbox" aria-label="Photo viewer">
+      <figure>
+        <img alt="" />
+        <figcaption></figcaption>
+      </figure>
+      <button type="button" class="lb-btn lb-close" aria-label="Close">✕</button>
+      <button type="button" class="lb-btn lb-prev" aria-label="Previous photo">‹</button>
+      <button type="button" class="lb-btn lb-next" aria-label="Next photo">›</button>
+    </dialog>
+  </section>
+
+  <div class="divider gallery-divider" hidden></div>
+
   <!-- GIGS (filled from assets/gigs.json; hidden while nothing is upcoming) -->
   <section id="gigs" hidden>
     <p class="section-label">Live</p>
@@ -1303,6 +1412,69 @@
           setTimeout(function () { b.textContent = 'Copy bio'; }, 2000);
         });
       });
+    })();
+
+    // Gallery: render assets/gallery.json, click a photo to open it full-size
+    (function () {
+      function safe(p) { return typeof p === 'string' && /^assets\/[\w\-\/. ]+\.(webp|jpe?g|png|avif|gif)$/i.test(p) && p.indexOf('..') < 0; }
+      fetch('assets/gallery.json', { cache: 'no-cache' })
+        .then(function (r) { return r.ok ? r.json() : { photos: [] }; })
+        .then(function (data) {
+          var photos = (data.photos || []).filter(function (p) { return p && safe(p.src) && (!p.thumb || safe(p.thumb)); });
+          if (!photos.length) return;
+          var grid = document.querySelector('#gallery .gallery-grid');
+          var box = document.querySelector('#gallery .gallery-lightbox');
+          var big = box.querySelector('img');
+          var cap = box.querySelector('figcaption');
+          var current = 0;
+
+          function show(i) {
+            current = (i + photos.length) % photos.length;
+            var p = photos[current];
+            big.src = p.src;
+            big.alt = p.alt || '';
+            cap.textContent = p.caption || '';
+            cap.hidden = !p.caption;
+          }
+
+          photos.forEach(function (p, i) {
+            var li = document.createElement('li');
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.setAttribute('aria-label', 'Open photo: ' + (p.alt || 'photo ' + (i + 1)));
+            var img = document.createElement('img');
+            img.src = p.thumb || p.src;
+            img.alt = p.alt || '';
+            img.loading = 'lazy';
+            img.decoding = 'async';
+            b.appendChild(img);
+            b.addEventListener('click', function () {
+              show(i);
+              if (box.showModal) box.showModal(); else window.open(p.src, '_blank', 'noopener');
+            });
+            li.appendChild(b);
+            grid.appendChild(li);
+          });
+
+          var many = photos.length > 1;
+          box.querySelector('.lb-prev').hidden = !many;
+          box.querySelector('.lb-next').hidden = !many;
+          box.querySelector('.lb-prev').addEventListener('click', function () { show(current - 1); });
+          box.querySelector('.lb-next').addEventListener('click', function () { show(current + 1); });
+          box.querySelector('.lb-close').addEventListener('click', function () { box.close(); });
+          // click outside the photo closes it; arrow keys step through (Esc closes natively)
+          box.addEventListener('click', function (e) { if (e.target === box || e.target.tagName === 'FIGURE') box.close(); });
+          box.addEventListener('keydown', function (e) {
+            if (!many) return;
+            if (e.key === 'ArrowLeft') show(current - 1);
+            if (e.key === 'ArrowRight') show(current + 1);
+          });
+
+          document.getElementById('gallery').hidden = false;
+          document.querySelector('.gallery-divider').hidden = false;
+          document.querySelector('.nav-gallery').hidden = false;
+        })
+        .catch(function () { /* no gallery file: section stays hidden */ });
     })();
 
     // Upcoming gigs: render assets/gigs.json, drop gigs once their day is over
