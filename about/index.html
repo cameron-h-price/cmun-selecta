@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About CmunSelecta: drum &amp; bass DJ from Leiden</title>
+  <meta name="description" content="Who CmunSelecta is: a Leiden-based drum &amp; bass DJ, active in the GiddyGeese community and host of the weekly mix show CmunSelections. Bio and photos." />
+  <link rel="canonical" href="https://cmunselecta.com/about/" />
+  <meta name="theme-color" content="#0a1628" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="CmunSelecta" />
+  <meta property="og:title" content="About CmunSelecta" />
+  <meta property="og:description" content="Drum &amp; bass DJ from Leiden and host of CmunSelections. Bio and photos." />
+  <meta property="og:url" content="https://cmunselecta.com/about/" />
+  <meta property="og:image" content="https://cmunselecta.com/assets/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="/assets/site.css" />
+</head>
+<body>
+
+  <!-- NAV (the same on every page; tools/check-site.mjs checks that) -->
+  <nav>
+    <a href="/" class="nav-logo">CmunSelecta</a>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/mixes/">Mixes</a></li>
+      <li><a href="/process/">Process</a></li>
+      <li><a href="/about/">About</a></li>
+      <li><a href="/booking/">Booking</a></li>
+    </ul>
+  </nav>
+
+  <!-- ABOUT -->
+  <section id="about" class="page-first">
+    <p class="section-label">About</p>
+    <div class="about-grid">
+      <div class="about-text">
+        <h1 class="page-title">The Selecta</h1>
+        <p>
+          CmunSelecta is a Leiden-based drum &amp; bass DJ, active in the
+          GiddyGeese community. Every week he digs through the newest DnB
+          releases for CmunSelections, a weekly mix show on YouTube, so his
+          sets are packed with tunes most people haven't heard yet.
+        </p>
+        <p>
+          Expect deep basslines that growl mixed with atmospheric liquid vibes,
+          minimal tech and jump up, biting dancefloor, and the occasional nods
+          to the roots of sound system culture.
+        </p>
+        <p style="margin-top:1.5rem;">
+          <a href="/booking/" class="btn btn-ghost" style="font-size:0.85rem;">Get in touch →</a>
+        </p>
+      </div>
+      <img src="/assets/photo-web.webp" alt="CmunSelecta behind the decks" class="about-photo" width="900" height="1350" />
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- GALLERY (filled from assets/gallery.json; hidden while it has no photos) -->
+  <section id="gallery" hidden>
+    <p class="section-label">Gallery</p>
+    <h2>Behind the decks</h2>
+    <ul class="gallery-grid"></ul>
+    <dialog class="gallery-lightbox" aria-label="Photo viewer">
+      <figure>
+        <img alt="" />
+        <figcaption></figcaption>
+      </figure>
+      <button type="button" class="lb-btn lb-close" aria-label="Close">✕</button>
+      <button type="button" class="lb-btn lb-prev" aria-label="Previous photo">‹</button>
+      <button type="button" class="lb-btn lb-next" aria-label="Next photo">›</button>
+    </dialog>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <ul class="footer-links">
+      <li><a href="https://soundcloud.com/cmun-selecta" target="_blank" rel="noopener">SoundCloud</a></li>
+      <li><a href="https://www.mixcloud.com/CmunSelecta/" target="_blank" rel="noopener">Mixcloud</a></li>
+      <li><a href="https://www.instagram.com/cmun.selecta/" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://www.youtube.com/@cmunselecta" target="_blank" rel="noopener">YouTube</a></li>
+      <li><a href="https://www.twitch.tv/cmunselecta" target="_blank" rel="noopener">Twitch</a></li>
+    </ul>
+    <p>© 2026 CmunSelecta</p>
+  </footer>
+
+  <script src="/assets/site.js"></script>
+</body>
+</html>
